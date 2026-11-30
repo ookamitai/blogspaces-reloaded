@@ -5,7 +5,7 @@ menu:
   About: /about
 
 # Content
-excerpt_link: Read More
+excerpt_link: Read essay →
 fancybox: true
 
 # Link previews for X/Twitter and other social platforms. Posts may override the
@@ -18,7 +18,7 @@ social_card:
   # default_image: /images/social-card.jpg
 
 # Sidebar
-sidebar: bottom
+sidebar: false
 widgets:
 - recent_posts
 - category

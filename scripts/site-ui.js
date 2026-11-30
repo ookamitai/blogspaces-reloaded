@@ -34,15 +34,105 @@ const themeDetection = `
   })();
 </script>`;
 
-hexo.extend.filter.register('after_render:html', html => {
+const editorialFonts = `
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">`;
+
+function detectBodyClasses(html, data) {
+  const routePath = (data && data.path ? String(data.path) : '').replace(/^\/+/, '');
+  const classes = [];
+
+  const isHome =
+    routePath === 'index.html' ||
+    /^page\/\d+\/index\.html$/.test(routePath);
+  const isAbout =
+    /^about\//.test(routePath) ||
+    html.includes('id="about-inner"');
+  const isArchive =
+    /^(archives|tags|categories)\//.test(routePath) ||
+    html.includes('class="archives-wrap"');
+  const isPost =
+    !isHome &&
+    !isAbout &&
+    !isArchive &&
+    (/^\d{4}\//.test(routePath) ||
+      (html.includes('<article id="post-') && !html.includes('article-more-link')));
+
+  if (isHome) classes.push('page-home');
+  else if (isAbout) classes.push('page-about');
+  else if (isArchive) classes.push('page-archive');
+  else if (isPost) classes.push('page-post');
+
+  if (html.includes('id="article-toc"')) {
+    classes.push('has-toc');
+  }
+
+  return classes;
+}
+
+hexo.extend.filter.register('after_render:html', (html, data) => {
   let result = html;
 
   if (!result.includes('data-site-theme-detection')) {
     result = result.replace(/<head(.*?)>/i, `<head$1>${themeDetection}`);
   }
 
+  if (!result.includes('fonts.googleapis.com/css2?family=Inter')) {
+    result = result.replace('</head>', `${editorialFonts}\n</head>`);
+  }
+
   if (!result.includes('href="/css/custom.css"')) {
     result = result.replace('</head>', '  <link rel="stylesheet" href="/css/custom.css">\n</head>');
+  }
+
+  const bodyClasses = detectBodyClasses(result, data);
+  if (bodyClasses.length > 0) {
+    result = result.replace(/<body([^>]*)>/i, (match, attrs) => {
+      const classMatch = attrs.match(/\bclass=["']([^"']*)["']/i);
+      if (classMatch) {
+        const existing = classMatch[1].split(/\s+/).filter(Boolean);
+        const merged = Array.from(new Set(existing.concat(bodyClasses))).join(' ');
+        return `<body${attrs.replace(classMatch[0], `class="${merged}"`)}>`;
+      }
+      return `<body${attrs} class="${bodyClasses.join(' ')}">`;
+    });
+  }
+
+  if (!result.includes('class="site-brand"')) {
+    result = result.replace(
+      /(<a\s+id="main-nav-toggle"[^>]*><\/a>)/i,
+      '$1\n    <a class="site-brand" href="/">ookamitai::blogspaces</a>\n    <div class="nav-spacer"></div>'
+    );
+  }
+
+  if (!result.includes('id="theme-toggle"')) {
+    result = result.replace(
+      /(<nav\s+id="main-nav"[\s\S]*?)(<\/nav>)/i,
+      '$1    <button id="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle theme"></button>\n  $2'
+    );
+  }
+
+  if (!result.includes('id="back-to-top"')) {
+    result = result.replace(
+      /<div\s+id="footer-info"\s+class="inner">([\s\S]*?)<\/div>/i,
+      (_, innerHtml) => {
+        const cleaned = innerHtml.replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+        const motto = cleaned ? cleaned.replace(/^-\s*|\s*-$/g, '').trim() : 'Ars gratia artis.';
+        return `<div id="footer-info" class="inner">
+      <div class="footer-left">
+        <span class="footer-brand">ookamitai::blogspaces</span>
+        <span class="footer-sep">&middot;</span>
+        <span class="footer-motto">${motto}</span>
+      </div>
+      <button id="back-to-top" type="button" aria-label="Back to top">Back to top &uarr;</button>
+    </div>`;
+      }
+    );
+  }
+
+  if (!result.includes('/js/editorial.js')) {
+    result = result.replace('</body>', '  <script defer src="/js/editorial.js"></script>\n</body>');
   }
 
   return result;
