@@ -5,7 +5,7 @@ menu:
   About: /about
 
 # Content
-excerpt_link: Read essay →
+excerpt_link: false
 fancybox: true
 
 # Link previews for X/Twitter and other social platforms. Posts may override the
@@ -59,7 +59,7 @@ math:
   engine: katex
 
 # title-number : all | config | none
-title-number: config
+title-number: none
 
 # blockquote: italic | grey
 blockquote: grey

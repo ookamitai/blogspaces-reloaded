@@ -37,7 +37,10 @@ const themeDetection = `
 const editorialFonts = `
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400..700;1,8..60,400..700&display=swap">`;
+<link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
+<link rel="stylesheet" href="https://fontsapi.zeoseven.com/2416/main/result.css">
+<link rel="stylesheet" href="https://fontsapi.zeoseven.com/2416/semi-bold/result.css">`;
 
 function detectBodyClasses(html, data) {
   const routePath = (data && data.path ? String(data.path) : '').replace(/^\/+/, '');
@@ -56,8 +59,7 @@ function detectBodyClasses(html, data) {
     !isHome &&
     !isAbout &&
     !isArchive &&
-    (/^\d{4}\//.test(routePath) ||
-      (html.includes('<article id="post-') && !html.includes('article-more-link')));
+    (/^\d{4}\//.test(routePath) || html.includes('id="article-nav"'));
 
   if (isHome) classes.push('page-home');
   else if (isAbout) classes.push('page-about');
