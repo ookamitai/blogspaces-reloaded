@@ -59,7 +59,7 @@ math:
   engine: katex
 
 # title-number : all | config | none
-title-number: none
+title-number: config
 
 # blockquote: italic | grey
 blockquote: grey

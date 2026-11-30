@@ -75,6 +75,10 @@ function detectBodyClasses(html, data) {
     classes.push('has-toc');
   }
 
+  if (isPost && html.includes('article-with-titlenum')) {
+    classes.push('has-titlenum');
+  }
+
   return classes;
 }
 
