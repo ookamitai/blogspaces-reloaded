@@ -38,23 +38,14 @@ const editorialFonts = `
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://fontsapi.zeoseven.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap">
-<link rel="stylesheet" href="https://fontsapi.zeoseven.com/2416/main/result.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Inter:wght@400;500&family=JetBrains+Mono:wght@400;500&family=Source+Serif+4:ital,opsz,wght@0,8..60,500;0,8..60,600;1,8..60,500&display=swap">
+<link rel="stylesheet" href="https://fontsapi.zeoseven.com/2416/medium/result.css">
 <link rel="stylesheet" href="https://fontsapi.zeoseven.com/2416/semi-bold/result.css">`;
 
-const brandMarkSvg = `
-<svg viewBox="0 0 24 24" width="18" height="18" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="2.25" y="2.25" width="19.5" height="19.5" stroke="currentColor" stroke-width="1.2" class="brand-mark-frame"/>
-  <path d="M7.2 16.4L12 6.8L16.8 16.4" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" stroke-linejoin="miter"/>
-  <circle cx="12" cy="14.3" r="1.45" class="brand-mark-dot"/>
-</svg>`.trim();
+const brandSlashSvg =
+  '<svg class="brand-slash" viewBox="0 0 11 14" aria-hidden="true"><polygon points="0.6,0 3.4,0 10.4,14 7.6,14" fill="currentColor"/></svg>';
 
-const footerMarkSvg = `
-<svg viewBox="0 0 24 24" width="14" height="14" fill="none" xmlns="http://www.w3.org/2000/svg">
-  <rect x="2.25" y="2.25" width="19.5" height="19.5" stroke="currentColor" stroke-width="1.3" class="brand-mark-frame"/>
-  <path d="M7.2 16.4L12 6.8L16.8 16.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="square" stroke-linejoin="miter"/>
-  <circle cx="12" cy="14.3" r="1.5" class="brand-mark-dot"/>
-</svg>`.trim();
+const brandWordmarkHtml = `<span class="brand-main">OOKAMITA${brandSlashSvg}</span><span class="brand-sep" aria-hidden="true">::</span><span class="brand-sub">BLOGSPACES</span>`;
 
 function detectBodyClasses(html, data) {
   const routePath = (data && data.path ? String(data.path) : '').replace(/^\/+/, '');
@@ -118,28 +109,7 @@ hexo.extend.filter.register('after_render:html', (html, data) => {
   if (!result.includes('class="site-brand"')) {
     result = result.replace(
       /(<a\s+id="main-nav-toggle"[^>]*><\/a>)/i,
-      `$1
-    <a class="site-brand" href="/" aria-label="ookamitai::blogspaces">
-      <span class="brand-mark" aria-hidden="true">${brandMarkSvg}</span>
-      <span class="brand-wordmark">
-        <span class="brand-ns">ookamitai</span><span class="brand-op" aria-hidden="true">::</span><span class="brand-name">blogspaces</span>
-      </span>
-    </a>
-    <div class="nav-spacer"></div>`
-    );
-  }
-
-  if (!result.includes('class="masthead-meta"')) {
-    result = result.replace(
-      /(<div\s+id="header-title">)/i,
-      `$1\n  <div class="masthead-meta"><span>FIELD NOTES &amp; ESSAYS</span><span>EST. 2025 &middot; ARS GRATIA ARTIS</span></div>`
-    );
-  }
-
-  if (!result.includes('class="hero-ns"')) {
-    result = result.replace(
-      /(<a\b[^>]*id="logo"[^>]*>)([\s\S]*?)(<\/a>)/i,
-      '$1<span class="hero-ns">ookamitai</span><span class="hero-op" aria-hidden="true">::</span><span class="hero-name">blogspaces</span>$3'
+      `$1\n    <a class="site-brand" href="/" aria-label="ookamitai::blogspaces">${brandWordmarkHtml}</a>\n    <div class="nav-spacer"></div>`
     );
   }
 
@@ -158,8 +128,7 @@ hexo.extend.filter.register('after_render:html', (html, data) => {
         const motto = cleaned ? cleaned.replace(/^-\s*|\s*-$/g, '').trim() : 'Ars gratia artis.';
         return `<div id="footer-info" class="inner">
       <div class="footer-left">
-        <span class="footer-mark" aria-hidden="true">${footerMarkSvg}</span>
-        <span class="footer-brand"><span class="brand-ns">ookamitai</span><span class="brand-op" aria-hidden="true">::</span><span class="brand-name">blogspaces</span></span>
+        <span class="footer-brand">${brandWordmarkHtml}</span>
         <span class="footer-sep">&middot;</span>
         <span class="footer-motto">${motto}</span>
       </div>
