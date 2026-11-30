@@ -117,6 +117,15 @@ hexo.extend.filter.register('after_render:html', (html, data) => {
     );
   }
 
+  result = result.replace(/\s*<nav\s+id="article-nav"[\s\S]*?<\/nav>/i, '');
+
+  if (bodyClasses.includes('page-post') && !result.includes('class="post-back-wrap"')) {
+    result = result.replace(
+      /(<header\s+class="article-header">)/i,
+      '<div class="post-back-wrap"><a class="post-back-link" href="/"><span class="post-back-arrow" aria-hidden="true">&larr;</span><span>Back</span></a></div>\n    $1'
+    );
+  }
+
   if (!result.includes('id="theme-toggle"')) {
     result = result.replace(
       /(<nav\s+id="main-nav"[\s\S]*?)(<\/nav>)/i,

@@ -240,6 +240,29 @@
     });
   }
 
+  function initPostBackLink() {
+    var link = document.querySelector('.post-back-link');
+    if (!link) return;
+    link.addEventListener('click', function (ev) {
+      if (ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || ev.button !== 0) {
+        return;
+      }
+      if (!document.referrer || window.history.length <= 1) return;
+      try {
+        var refUrl = new URL(document.referrer);
+        if (
+          refUrl.origin === window.location.origin &&
+          refUrl.pathname !== window.location.pathname
+        ) {
+          ev.preventDefault();
+          window.history.back();
+        }
+      } catch (e) {
+        // Fall back to href="/"
+      }
+    });
+  }
+
   function initBackToTop() {
     var btn = document.getElementById('back-to-top');
     if (!btn) return;
@@ -253,6 +276,7 @@
     initActiveNav();
     buildTocAndScrollspy();
     wrapTables();
+    initPostBackLink();
     initBackToTop();
   }
 

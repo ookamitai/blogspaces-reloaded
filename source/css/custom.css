@@ -437,6 +437,39 @@ body.page-home .article-footer {
 
 /* ---------- Post Reading Page (LessWrong Serenity) ---------- */
 
+body.page-post #content {
+  padding-top: 36px;
+}
+
+.post-back-wrap {
+  margin: 0 0 22px;
+}
+
+.post-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-sans);
+  font-size: 13px;
+  font-weight: 500;
+  color: var(--muted) !important;
+  text-decoration: none !important;
+  transition: color 0.15s ease;
+}
+
+.post-back-arrow {
+  display: inline-block;
+  transition: transform 0.15s ease;
+}
+
+.post-back-link:hover {
+  color: var(--ink) !important;
+}
+
+.post-back-link:hover .post-back-arrow {
+  transform: translateX(-2px);
+}
+
 body.page-post .article-header,
 body.page-about .article-header {
   padding-bottom: 22px !important;
@@ -988,7 +1021,7 @@ body.has-titlenum #article-toc .toc-number {
   }
 }
 
-/* ---------- Post Footer & Prev/Next Nav ---------- */
+/* ---------- Post Footer ---------- */
 
 body.page-post .article-footer {
   margin: 40px 0 0 !important;
@@ -997,60 +1030,7 @@ body.page-post .article-footer {
 }
 
 #article-nav {
-  margin: 28px 0 0 !important;
-  padding-top: 22px;
-  border-top: 1px solid var(--line-soft);
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 24px;
-}
-
-#article-nav::before {
   display: none !important;
-}
-
-.article-nav-link-wrap {
-  float: none !important;
-  width: auto !important;
-  margin: 0 !important;
-  padding: 0 !important;
-  text-align: left !important;
-  text-shadow: none !important;
-  color: var(--ink) !important;
-}
-
-#article-nav-older {
-  text-align: right !important;
-  grid-column: 2;
-}
-
-.article-nav-caption {
-  font-family: var(--font-sans);
-  font-size: 11px !important;
-  letter-spacing: 0.08em;
-  color: var(--muted-light) !important;
-}
-
-.article-nav-title {
-  font-family: var(--font-display);
-  font-size: 16px !important;
-  font-weight: 400;
-  color: var(--ink-soft) !important;
-  margin-top: 4px !important;
-}
-
-.article-nav-link-wrap:hover .article-nav-title {
-  color: var(--accent) !important;
-}
-
-@media (max-width: 600px) {
-  #article-nav {
-    grid-template-columns: 1fr;
-  }
-  #article-nav-older {
-    grid-column: 1;
-    text-align: left !important;
-  }
 }
 
 /* ---------- Archives, Tag Pages & Pagination ---------- */
@@ -1338,6 +1318,10 @@ body.page-post .article-footer {
   #content {
     padding-top: 84px;
     padding-bottom: 48px;
+  }
+
+  body.page-post #content {
+    padding-top: 76px;
   }
 
   body.page-home #header-title {
